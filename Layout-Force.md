@@ -88,12 +88,12 @@ _Runtime:_ `k*n` for `n` nodes and `k` neighbors.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `strength` | `number` | `1.0` | - |
-| `neighbors` | `number` | 15 | - |
-| `updateValue` | `number` | 0.75 | - |
-| `sampleValue` | `number` | 0.25 | - |
-| `distanceMin` | `number` | 1.0 | - |
-| `distanceMax` | `number` | Infinity | - |
-| `rand` | `function` | Math.random() | - |
+| `neighbors` | `number` | `15` | - |
+| `updateValue` | `number` | `0.75` | - |
+| `sampleValue` | `number` | `0.25` | - |
+| `distanceMin` | `number` | `1.0` | - |
+| `distanceMax` | `number` | `Infinity` | - |
+| `rand` | `function` | `Math.random()` | - |
 
 
 <br/>
@@ -107,9 +107,42 @@ _Runtime:_ `n+e` for `n` nodes and `e` links.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `strength` | `number` | `1.0` | - |
-| `distance` | `number` | 50 | - |
+| `distance` | `number` | `50` | - |
 
+<br/>
 
+#### `<ForceCollide/>`
+Applies repulsion forces to avoid node overlapping. 
+
+_Runtime:_ `n*n` for `n` nodes (inefficient for large graphs).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `strength` | `number` | `1.0` | - |
+| `radius` | `number` | `1.0` | - |
+
+Note that you can specify the radius of each individual node by passing the `radius` prop to the `useNode` hook. 
+
+<br/>
+
+### Build Custom Force 
+
+You can build your custom force by using the `useForce` hook, which gives you access to all nodes at each frame. There you can modify velocity and positioning. E.g.:
+
+```jsx
+import { useForce } from 'graphire'
+
+export const ForceCustom = (props) => {
+  const { velocityX = 1 } = props
+  useForce(nodes => {
+    nodes.forEach((node) => {
+      // Sets the x-velocity to the provided value on all nodes.
+      node.vx = velocityX 
+    })
+  })
+  return null
+}
+```
 
 
 
