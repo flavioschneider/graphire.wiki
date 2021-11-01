@@ -18,10 +18,11 @@ import { Graph, LayoutForce, ForceCenter, ForceDirection, ForceManyBody, ForceLi
 </Graph>
 ```
 
+<br/>
 
 ### Props & API
 
-#### `<LayoutForce>`
+#### `<LayoutForce/>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -48,8 +49,65 @@ api.tick()           // To move one frame ahead in the simulation
 api.tick(iterations) // To move `iterations` steps ahead in the simulation
 ```
 
+<br/>
+
+#### `<ForceCenter/>`
+Moves the center of mass of all nodes to the provided `x,y,z` coordinates. 
+
+_Runtime:_ `2*n` for `n` nodes.
+
+| Prop | Type | Default | 
+| --- | --- | --- | 
+| `strength` | `number` | `1.0` |
+| `x` | `number` | `0.0` | 
+| `y` | `number` | `0.0` | 
+| `z` | `number` | `0.0` | 
+
+<br/>
+
+#### `<ForceDirection/>`
+Applies a constant velocity to all nodes in the provided direction.
+
+_Runtime:_ `n` for `n` nodes.
+
+| Prop | Type | Default | 
+| --- | --- | --- | 
+| `strength` | `number` | `1.0` |
+| `x` | `number` | - | 
+| `y` | `number` | - | 
+| `z` | `number` | - | 
+
+<br/>
+
+#### `<ForceManyBody/>`
+Applies attraction (for `strength` < 0) or repulsion (for `strength` > 0) forces to all nodes. This simulation uses the Random Vertex Sampling (RVS) approximation algorithm for linear time complexity. 
+
+_Runtime:_ `k*n` for `n` nodes and `k` neighbors.
 
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `strength` | `number` | `1.0` | - |
+| `neighbors` | `number` | 15 | - |
+| `updateValue` | `number` | 0.75 | - |
+| `sampleValue` | `number` | 0.25 | - |
+| `distanceMin` | `number` | 1.0 | - |
+| `distanceMax` | `number` | Infinity | - |
+| `rand` | `function` | Math.random() | - |
+
+
+<br/>
+
+#### `<ForceLink/>`
+Applies spring attraction forces between nodes that are connected by a link. 
+
+_Runtime:_ `n+e` for `n` nodes and `e` links.
+
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `strength` | `number` | `1.0` | - |
+| `distance` | `number` | 50 | - |
 
 
 
