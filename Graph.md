@@ -68,4 +68,4 @@ Similarly to `useNode`, you can provide any additional `params` to the link.
 
 ## FAQ
 ### Should I update node and link parameters using the `api` or `params` with `useState`?
-You can do both. The reason we provide an `api` is to support for fast (transient) updates without forcing a UI re-render. For example, if you are dragging a node the position will change constantly, it's not a good practice to do "fast" updates inside the React state, in this case you should use the `api`. 
+You can do both. The reason we provide an `api` is to support for fast (transient) updates without forcing a UI re-render. For example, if you are dragging a node the position will change constantly, it's not a good practice to do "fast" updates inside React state, in this case you should use the `api`. 
