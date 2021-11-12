@@ -47,11 +47,25 @@ api.set(params) // Set any node params.
 api.set({ x, y, z }) // To set the node position manually.
 ```
 
-
 ### `useLink`
-...
+The `useLink` hook is used to define a link. Every time that one of the nodes (with uid `sourceUid` or `targetUid`) connected to the link is updated, the function will be called, providing the new `sourcePosition` and `targetPosition` of the `sourceNode` and `targetNode` respectively. 
 
+```jsx
+const api = useLink((sourcePosition, targetPosition, sourceNode, targetNode) => {
+  const [sx, sy, sz] = sourcePosition
+  const [tx, ty, tz] = targetPosition 
+  // Called when source or target node position is updated.
+}, sourceUid, targetUid, params)
+```
 
+#### `params`
+The following optional `params` can be provided/updated:
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `distance` | `number` | `50.0` | (Only with `<ForceLink/>`) link distance between nodes. | 
 
+Similarly to `useNode`, you can provide any additional `params` to the link. 
 
-
+## FAQ
+### Should I update node and link parameters using the `api` or `params` with `useState`?
+You can do both. The reason we provide an `api` is to support for fast (transient) updates without forcing a UI re-render. For example, if you are dragging a node the position will change constantly, it's not a good practice to do "fast" updates inside the React state, in this case you should use the `api`. 
